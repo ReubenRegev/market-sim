@@ -2,6 +2,38 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import os
+import market 
+from market import returns, prices
+returns = np.array(returns)
+mu = np.mean(returns)
+sigma = np.std(returns)
+excess_kurtosis = np.mean(((returns - mu) / sigma) ** 4) - 3
+
+print("Standard deviation:", sigma)
+print("Excess kurtosis:", excess_kurtosis)
+
+# Plot 1: price over time
+plt.figure()
+plt.plot(prices)
+plt.title("Price over time")
+plt.xlabel("Step")
+plt.ylabel("Price")
+plt.savefig("price.png")
+
+# Plot 2: return histogram with normal curve
+plt.figure()
+plt.hist(returns, bins=50, density=True, label="Simulation")
+x = np.linspace(returns.min(), returns.max(), 500)
+normal = np.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi))
+plt.plot(x, normal, label="Normal curve")
+plt.yscale("log")
+plt.title("Distribution of returns")
+plt.xlabel("Log return")
+plt.ylabel("Density (log scale)")
+plt.legend()
+plt.savefig("histogram.png")
+
+plt.show()
 os.makedirs("plots", exist_ok=True)
 
 df = pd.read_csv("data/NASDAQCOM.csv", parse_dates=["observation_date"])
