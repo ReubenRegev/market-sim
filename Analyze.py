@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 import market 
-from market import returns, prices
+from market import returns, prices, autocorr
 returns = np.array(returns)
 mu = np.mean(returns)
 sigma = np.std(returns)
@@ -23,7 +23,7 @@ plt.savefig("price.png")
 # Plot 2: return histogram with normal curve
 plt.figure()
 plt.hist(returns, bins=50, density=True, label="Simulation")
-x = np.linspace(returns.min(), returns.max(), 500)
+x = np.linspace((np.array(returns)).min(), returns.max(), 500)
 normal = np.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi))
 plt.plot(x, normal, label="Normal curve")
 plt.yscale("log")
@@ -74,3 +74,21 @@ for scale in ["linear", "log"]:
 
 big = np.abs(df["r"] - mu) > 4 * sigma
 print("Days:", len(df), " Beyond 4 sigma:", big.sum())
+
+lags = range(1, 101)
+
+for name, data in [("Simulation", returns), ("NASDAQ", df["r"])]:
+    c_r = [autocorr(data, lag) for lag in lags]
+    c_abs = [autocorr(np.abs(data), lag) for lag in lags]
+
+    plt.figure()
+    plt.plot(lags, c_r, label="r")
+    plt.plot(lags, c_abs, label="|r|")
+    plt.axhline(0, color="black", linewidth=0.5)
+    plt.title(f"{name} autocorrelation")
+    plt.xlabel("Lag (steps or days)")
+    plt.ylabel("C")
+    plt.ylim(-0.1, 0.5)
+    plt.legend()
+    plt.savefig(f"plots/autocorr_{name}.png")
+    plt.close()
