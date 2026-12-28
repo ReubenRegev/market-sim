@@ -1,2 +1,3 @@
 # market-sim
-Uses econophysics to predict markets
+Uses econophysics to model markets
+The simulation did not match Nasdaq in the absolute value of r and the excess kurtosis. Constant herding does not produce clustering like you would expect in Nasdaq. Herding never produced consistent fat tails: excess kurtosis was near zero or negative in most runs, while NASDAQ's is strongly positive. A limitation of my simulation was that the herd program was merely influenced by the one signal, not other variables that may be affecting trader descions. 
