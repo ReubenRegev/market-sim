@@ -12,7 +12,7 @@ def run(seed):
     N = 1000
 
     os.makedirs("plots", exist_ok=True)
-    threshold=130
+    threshold=95
     returns = []
     D=0
     random.seed(seed)
@@ -83,3 +83,4 @@ se_r= (sd_r/(len(autocorr_r_list)**.5))
 print ("The SE of the Kurtosis list for version C is: "+ str(se_k))
 print ("The SE of the Autocorrelation list for version C is: "+ str(se_a))
 print ("The SE of C(1) of r for version C is: "+ str(se_r))
+np.save("returns_c.npy", run(0)[0])
